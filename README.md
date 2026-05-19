@@ -164,7 +164,6 @@ java -cp "bin:res/mysql-connector-java-8.0.13.jar" com.bank.Main
 
 ## 참고
 
-- 상세 요구사항: [`docs/요청서.md`](docs/요청서.md)
 - 이체 내역은 **DB에 저장되지 않으며**, 프로그램을 종료하면 사라집니다.
 - 계좌·고객 변경도 **DB에 반영되지 않습니다.** 다시 실행하면 DB 초기 데이터로 시작합니다.
 
@@ -172,4 +171,4 @@ java -cp "bin:res/mysql-connector-java-8.0.13.jar" com.bank.Main
 
 ## License
 
-이 프로젝트는 교육·테스트 목적으로 사용됩니다. 필요 시 라이선스를 추가하세요.
+이 프로젝트는 학습·테스트 목적으로 사용됩니다.
