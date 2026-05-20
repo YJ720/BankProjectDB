@@ -24,11 +24,12 @@ MVC 패턴으로 구성되어 있으며, 사용자는 계좌를 등록, 수정, 
 | 영역 | 기능 |
 |------|------|
 | 계좌 정보 관리 | 등록, 수정, 삭제, 계좌번호로 조회 (계좌·은행·고객·연락처·잔액) |
-| 계좌 이체 | 출금/입금 계좌번호·은행명·금액 입력 후 이체 |
+| 계좌 이체 | 출금/입금 계좌번호·은행명·금액 입력 후 이체 (은행명 앞 2글자 이상·`LIKE` 접두사 검증) |
 | 전체 계좌 목록 | JTable로 전체 계좌 표시, 행 클릭 시 폼 자동 입력 |
-| 이체 내역 | DB `TRANSACTION_HISTORY` 전체 조회 |
+| 이체 내역 | `TRANSACTION_HISTORY` 전체 조회 (최신순) |
+| 은행별 현황 | 은행별 계좌 수·잔액 합계 (`GROUP BY` 집계) |
 
-- 입력값 검증 (빈 값, 숫자 형식, 은행명 일치 등)
+- 입력값 검증 (빈 값, 숫자 형식, 은행명 규칙 등)
 - 성공/실패 메시지 (`JOptionPane`)
 - `JSplitPane` 좌우 분할 UI
 
@@ -64,15 +65,18 @@ MVC 패턴으로 구성되어 있으며, 사용자는 계좌를 등록, 수정, 
 ## 화면 구성
 
 `JSplitPane`으로 좌·우 분할:
+
 | 위치 | 탭 | 내용 |
 |------|-----|------|
 | 좌측 | 계좌 정보 관리 | 계좌 등록·수정·삭제·조회 폼 |
-| 좌측 | 계좌 이체 | 출금/입금 계좌·금액 입력 |
+| 좌측 | 계좌 이체 | 출금/입금 계좌·은행명·금액 입력 |
 | 우측 | 전체 계좌 목록 | 계좌 JTable, 행 클릭 시 폼 연동 |
-| 우측 | 이체 내역 | `TRANSACTION_HISTORY` 조회 |
+| 우측 | 이체 내역 | 거래 내역 JTable |
+| 우측 | 은행별 현황 | 은행별 계좌 수·잔액 합계 JTable |
 
-<img width="495" height="281" alt="captrue14" src="https://github.com/user-attachments/assets/989e0b54-0aa1-4b3c-a6b3-aaecf837c75a" />
-<img width="495" height="281" alt="captrue2" src="https://github.com/user-attachments/assets/1994ad30-26d1-4eeb-ad99-09cab121342b" />
+<img width="495" height="281" alt="2" src="https://github.com/user-attachments/assets/3d55e193-223e-49cf-a2b1-062d19ebcf42" />
+<img width="495" height="281" alt="1" src="https://github.com/user-attachments/assets/7dcaaece-7852-4c8b-a24a-df4f239e21b1" />
+<img width="495" height="281" alt="3" src="https://github.com/user-attachments/assets/baeff40b-853a-4f03-a522-231c52a1980a" />
 
 ---
 
